@@ -9,12 +9,13 @@ for consistent collaboration rules, adaptive workflows, specialized Skills,
 role-based agents, project templates, and automated validation across coding
 tools such as Codex and Claude.
 
-它適合希望讓 AI coding workflow 從「每次重新解釋需求」進化成可維護、可驗證、
-可跨專案沿用工程系統的個人開發者與團隊。
+它協助個人開發者為個人學習、實驗與非商業專案建立可維護、可測試的
+AI-assisted engineering workflow。組織與商業用途需另行取得著作權人的書面許可。
 
-It helps individual developers and teams turn repeated prompting conventions
-into a maintainable, testable engineering system that can be reused across
-projects.
+It helps individual developers build maintainable and testable AI-assisted
+engineering workflows for personal learning, experimentation, and
+non-commercial projects. Organizational and commercial use requires separate
+written permission.
 
 ## 核心功能
 
