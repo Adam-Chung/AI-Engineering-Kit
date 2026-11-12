@@ -98,6 +98,28 @@ for (const definitionFile of [...skillFiles, ...agentFiles]) {
 }
 
 // 3. Eval files: at least two cases; skill evals must name a skill.
+// Bound instruction entry size and reject broken skill-reference links.
+// Character counts are deterministic budgets, not model-specific token counts.
+for (const definitionFile of [...skillFiles, ...agentFiles]) {
+  const content = fs.readFileSync(definitionFile, "utf8");
+  const relativePath = path.relative(frameworkRoot, definitionFile);
+  const limit = definitionFile.includes(`${path.sep}archify${path.sep}`)
+    ? 15000
+    : definitionFile.includes(`${path.sep}publish-sanitized-public-mirror${path.sep}`)
+      ? 8500 : agentFiles.includes(definitionFile) ? 1200 : 5000;
+  if ([...content].length > limit) {
+    errors.push(`Instruction entry exceeds ${limit} characters: ${relativePath}`);
+  }
+  for (const match of content.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)) {
+    const target = match[1].split("#")[0];
+    if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target)) continue;
+    const resolved = path.resolve(path.dirname(definitionFile), target);
+    if (!fs.existsSync(resolved)) {
+      errors.push(`Broken local instruction link: ${relativePath} -> ${target}`);
+    }
+  }
+}
+
 let evalFiles = [];
 if (fs.existsSync(skillsRoot)) {
   evalFiles = evalFiles.concat(

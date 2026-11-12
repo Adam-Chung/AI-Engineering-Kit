@@ -13,43 +13,21 @@
 | `.github/workflows/` and `.githooks/` | Framework | CI and optional local pre-commit invocation of the validator |
 | `VERSION` | Framework | Current framework version |
 
-## Skill Trigger Types
+## Context Routing
 
-Every Skill under `.agents/skills/` falls into one of three trigger types. State
-the type in the Skill's own documentation or commit message when it is not
-obvious from its `description`; do not add a formal frontmatter field for it
-unless a consuming tool requires one.
+Workspace entry points load collaboration rules first. Profiles are conditional on user context affecting the task; workflow is conditional on multi-file, cross-session or high-risk work. Load task rules and skill bodies only for the current phase, then references only for the active branch. Reuse unchanged context within a session.
 
-| Type | Trigger | Typical use |
-|---|---|---|
-| Rule | Loaded in the background by `CLAUDE.md` / `AGENTS.md` guidance ("load the task-relevant document") whenever a matching file or task is open; no explicit call | `shared/rules/*.md` — coding, review, debug, and documentation conventions |
-| Suggest | The model recognizes intent from the conversation and proposes starting the Skill; the user confirms scope before it runs | Multi-step or moderately costly Skills where the model should offer, not silently execute |
-| Command | Only used when explicitly requested; appropriate for `disable-model-invocation: true` | Single well-defined tasks or read-only analyses, e.g. `write-git-commit-message` |
-
-This taxonomy is descriptive, not a new mechanism: `shared/rules/*.md` already
-behaves as Rule-type through `CLAUDE.md`'s existing instruction, and Skills
-already choose Suggest vs. Command through their `description` wording and the
-optional `disable-model-invocation` field. Use it when authoring a new Skill to
-decide which of the two fields it needs, not to retrofit existing Skills.
+Skill descriptions define scope. Honor explicit invocation and native tool metadata such as `disable-model-invocation`; do not add a separate confirmation gate based on an invented Rule/Suggest/Command taxonomy. A matching authorized task can proceed directly.
 
 ## Adapter Model
 
-`AGENTS.md` and `CLAUDE.md` live one level above this repository, at the
-workspace root — not inside `ai-engineering-kit/` itself. This single pair is
-the entry point for every consumer: framework-maintenance work done directly
-on `ai-engineering-kit/`, and every product repository under
-`projects/<repo>/`. No product repository carries its own copy; the
-workspace root is their common ancestor directory, so Claude Code / Codex
-resolve it regardless of which repository is the active working directory.
-These files are not framework-versioned artifacts and are not tracked by
-this repository's Git history.
+Canonical entry files live in `workspace/AGENTS.md` and `workspace/CLAUDE.md`, tracked by this repository. The workspace-root copies are symbolic links to these sources. They govern framework work and products when the consuming tool actually loads them; discovery across a Git boundary is tool-dependent and must be verified rather than assumed.
 
-This model assumes the AI tool's memory-file discovery walks up the
-directory tree across the boundary between a product repository's own Git
-repository and the workspace root. Verify this holds for each tool actually
-in use; if a tool only reads memory files from inside the repository it was
-opened in, a product repository under `projects/<repo>/` will have no
-adapter at all under this model.
+Skills have one source under `.agents/skills/`. User-level installations may share these files or be independent copies; verify actual contents after updates rather than deleting apparently duplicate folders. Plugin/OpenAI-managed skills are outside this framework's edit scope.
+
+## Role Templates
+
+Five roles remain under `.claude/agents/`; their files carry only role-specific trigger, constraints, necessary rules and output. Shared ownership, isolation, cost and stopping rules live in DYNAMIC_WORKFLOW. Native discovery outside this repository is not guaranteed. Delegation remains optional and subject to active tool instructions.
 
 ## Git Boundary Rule
 

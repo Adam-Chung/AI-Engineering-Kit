@@ -33,7 +33,7 @@ Use consistent terminology throughout the codebase.
 ## Comments
 
 Add a language-appropriate documentation comment above every method, including
-non-public methods. Describe the method's purpose and document parameters,
+non-public methods, when creating or substantively changing those methods. Do not retrofit untouched methods during a local fix. Describe the method's purpose and document parameters,
 return values, exceptions, side effects, or important constraints when they
 apply.
 

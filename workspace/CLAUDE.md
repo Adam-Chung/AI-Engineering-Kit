@@ -1,35 +1,11 @@
 # AI Workspace: Claude Entry Point
 
-This file is the workspace-wide Claude entry point. It sits at the common
-ancestor of `ai-engineering-kit/` and every `projects/<repo>/`, so it loads
-regardless of which one is the active working directory.
+All paths below are relative to the workspace's ai-engineering-kit/, not the active product repository.
 
 @ai-engineering-kit/shared/AI_COLLABORATION.md
-@ai-engineering-kit/shared/profiles/PERSONAL_PROFILE.md
-@ai-engineering-kit/shared/profiles/TECHNICAL_PROFILE.md
-@ai-engineering-kit/shared/workflow/DYNAMIC_WORKFLOW.md
-
-## Rules and Skills
-
-- Load only the task-relevant document under `ai-engineering-kit/shared/rules/`.
-- Reuse the workflow and references in
-  `ai-engineering-kit/.agents/skills/<name>/SKILL.md` when the request matches
-  that Skill. These are shared artifacts; do not duplicate their content here
-  or inside a product repo.
-
-## Boundaries
-
-- `projects/<repo>/` are independent product repositories. Each owns its own
-  source, `PROJECT_CONTEXT.md`, `docs/agent/`, Git history, and release
-  decisions. None of them carries its own `CLAUDE.md`/`AGENTS.md` — this file
-  is their entry point too, found via the ancestor-directory walk.
-- `ai-engineering-kit/` owns reusable governance, Skills, validators, and
-  templates, and is versioned in its own Git repository. Do not add product
-  files there. `ai-engineering-kit/` itself no longer carries its own
-  `CLAUDE.md`; this workspace-root file replaces that role for framework
-  maintenance work too.
-- Before staging, committing, or pushing from any repository in this
-  workspace, confirm `git rev-parse --show-toplevel` resolves to the
-  repository that actually owns the files being changed. Never stage
-  framework files from a product repo, or product files from
-  `ai-engineering-kit/`, or files from a sibling product repo.
+- Load shared/workflow/DYNAMIC_WORKFLOW.md for multi-file, cross-session or high-risk work.
+- Read shared/profiles/PERSONAL_PROFILE.md and TECHNICAL_PROFILE.md only when user goals or teaching depth affect the task.
+- Select shared/rules/ by phase: implementation DEVELOPMENT_RULES.md; review CODE_REVIEW.md; documentation DOCUMENTATION_RULES.md; debugging DEBUG_RULES.md; decisions DECISION_RULES.md; learning LEARNING_MODE.md; third-party data/public release PUBLIC_DATA_COMPLIANCE.md. Load new rules when entering that phase, not all upfront.
+- Select .agents/skills/ by native catalog descriptions; without a catalog, read only .agents/skills/INDEX.md. Load matching SKILL.md and active-branch references, not every body.
+- Read relevant target PROJECT_CONTEXT.md/status. Reuse unchanged instructions within a session.
+- Product code, state, credentials and Git history belong to each product repository. Before staging, committing or pushing, confirm git rev-parse --show-toplevel identifies the owning repository; never mix repositories.

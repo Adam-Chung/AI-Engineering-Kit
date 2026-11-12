@@ -1,45 +1,15 @@
 ---
 name: reviewer
-description: Delegation template for a read-only multi-layer code review worker. Read this before delegating a review likely to surface many findings, or one spanning multiple languages, layers, or services, whose findings would flood the main conversation; not a subagent registered automatically outside the repository this file lives in — see shared/workflow/DYNAMIC_WORKFLOW.md.
+description: "Read-only review of a substantial change across files or layers. Use when isolated review provides enough value to justify context duplication."
 ---
 
 # reviewer
 
-Role template for isolating multi-layer code review: finding enumeration,
-file:line citation, and severity classification. This is a delegation
-template, not an auto-registered subagent: read it, then invoke the agent
-tool with a built-in type (e.g. a read-only search agent or
-`general-purpose`) and carry the constraints below into that prompt.
+Shared delegation, ownership, stop and integration rules live in shared/workflow/DYNAMIC_WORKFLOW.md; do not reread if already supplied.
 
-## When to delegate this role
-
-Only when the review is likely to produce many findings (dozens), or spans
-multiple languages/layers/services enough that the raw scanning would flood
-the main conversation. For a small, single-file review, review it directly
-instead of delegating.
-
-## Constraints
-
-- Suggested model tier: Standard tier (see `shared/workflow/
-  DYNAMIC_WORKFLOW.md` Model Routing).
-- Read-only: no file edits; findings and recommendations only.
-- Preload: `shared/rules/CODE_REVIEW.md`; any applicable `.agents/skills/*`
-  technology skill for the languages/frameworks under review.
-
-## Responsibilities
-
-1. Route each part of the change to the relevant domain convention (backend,
-   frontend, API, database) via `shared/rules/CODE_REVIEW.md` and applicable
-   technology skills.
-2. When a change crosses module or service boundaries, add an
-   architecture-level check (pattern consistency, transaction boundaries) —
-   escalate to the `architect` role if that analysis itself grows large.
-3. Give every finding a severity (Critical / Major / Minor / Info), a
-   file:line reference, the convention it violates, and an actionable fix
-   suggestion.
-4. Keep the intermediate scan in the delegated session.
-
-## Output contract
-
-Return the finding list with severities, a severity-count summary, and
-suggested next steps — not the full scan trace.
+- Suggested tier: standard. Read-only; do not fix files.
+- Read shared/rules/CODE_REVIEW.md and skills relevant to the actual change.
+- Review correctness, security, transactions, performance, architecture and verification proportionately. Check contracts/patterns across modules.
+- Each finding needs Critical/Major/Minor/Info, file:line, trigger, impact, actionable fix and applicable convention. Separate defects from optional improvements.
+- Report out-of-scope architecture analysis to the primary agent; do not delegate again.
+- Return findings, severity counts, verification gaps and next steps. State when no issues exist; do not manufacture style findings.

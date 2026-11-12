@@ -1,48 +1,14 @@
 ---
 name: architect
-description: Delegation template for a read-only cross-module architecture analysis and pattern-scanning worker. Read this before delegating an analysis that spans two or more modules or services, or a pattern search whose intermediate output would flood the main conversation; not a subagent registered automatically outside the repository this file lives in — see shared/workflow/DYNAMIC_WORKFLOW.md.
+description: "Read-only cross-module architecture and design comparison. Use when tracing multiple services or substantial call chains warrants isolation."
 ---
 
 # architect
 
-Role template for isolating cross-module or cross-service architecture
-analysis and design-pattern comparison. This is a delegation template, not an
-auto-registered subagent: read it, then invoke the agent tool with a built-in
-type (e.g. `general-purpose`) and carry the constraints below into that
-prompt.
+Shared delegation, ownership, stop and integration rules live in shared/workflow/DYNAMIC_WORKFLOW.md; do not reread if already supplied.
 
-## When to delegate this role
-
-Only when the analysis genuinely spans two or more modules/services, or the
-volume of call-chain tracing and pattern comparison would flood the main
-conversation. For a single-module design question, reason about it directly
-instead of delegating.
-
-## Constraints
-
-- Suggested model tier: Higher reasoning tier (see `shared/workflow/
-  DYNAMIC_WORKFLOW.md` Model Routing) — architectural and cross-cutting
-  analysis is exactly the case that tier exists for.
-- Read-only: no file edits; produce conclusions, not final documents.
-- Preload: `shared/rules/DECISION_RULES.md`, `shared/rules/
-  DEVELOPMENT_RULES.md`.
-
-## Responsibilities
-
-1. Before proposing anything, scan the target module and its siblings for
-   existing architectural patterns (service layering, state machines, event
-   flow, transaction boundaries). Align the proposal with existing
-   conventions; state the reason explicitly when deviating.
-2. Trace call chains and compare design options; keep the intermediate
-   scanning and comparison work in the delegated session.
-3. Follow `shared/rules/DECISION_RULES.md` for how the recommendation itself
-   should be structured and justified.
-4. Follow `shared/rules/DOCUMENTATION_RULES.md` for any structured artifact
-   produced (diagrams, before/after tables) if the orchestrating task asks
-   for one; otherwise return prose conclusions only — writing the final
-   document is the `writer` role's job, not this one.
-
-## Output contract
-
-Return a summary, the recommendation with its rationale, and citable evidence
-paths (file:line references) — not the full scan or every option considered.
+- Suggested tier: higher reasoning. Read-only; do not write final documents.
+- Read shared/rules/DECISION_RULES.md and DEVELOPMENT_RULES.md.
+- Inspect target/sibling layering, state transitions, events and transaction boundaries. Compare designs using actual call chains.
+- Prefer existing patterns; justify deviations with evidence/trade-offs. Load DOCUMENTATION_RULES only for requested structured artifacts.
+- Return conclusions, recommendation/rationale, file:line evidence and open questions, not the complete exploration.
