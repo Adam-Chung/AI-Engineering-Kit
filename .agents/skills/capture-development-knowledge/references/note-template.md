@@ -91,6 +91,13 @@ conditional. Add them only when they improve accuracy or retrieval.
 
 ## Depth and Structure Rules
 
+- For related concepts, complete one explanation before starting the next:
+  definition -> operation -> implementation/example -> applicable situations ->
+  costs/limitations. Use the same meaningful dimensions and order for each.
+- Put the comparison and selection guidance after those explanations. Keep
+  shared caveats together and product-specific caveats beside the relevant
+  concept. A short concept can use a labeled paragraph instead of another heading.
+
 - Use one H1 for the file topic, H2 for major knowledge points, H3 for mechanisms
   or subtopics, and H4 only when necessary. Do not skip heading levels.
 - Add a `重點` summary below every H2/H3 heading and any tag line. It should

@@ -28,6 +28,13 @@ description: "Write or consolidate reusable engineering notes in engineering-kno
 - Add a minimal concrete example when field order, timing, state or request flow matters. Use tables, code, Mermaid or images only when they improve comprehension.
 - Treat Notion as input. Requested migration preserves useful derivations while removing conversation residue, duplication and unsupported claims.
 
+## Concept grouping and comparisons
+
+- Keep each concept's definition, mechanism, implementation/example, uses and limits together; do not alternate concepts across disconnected bullets.
+- Explain concepts before comparing them. Use parallel meaningful dimensions and ordering, then consolidate differences, selection criteria and shared caveats. Tables summarize rather than replace explanations.
+- Separate general rules from product-specific behavior. Keep implementation-specific caveats beside the relevant concept or link to a dedicated section.
+- For vault-wide review, change only fragmented comparison or mixed-concept sections. Preserve useful examples, source coverage, heading targets and workflows that are not true comparisons.
+
 ## Format and links
 
 - Use H1 for the file, H2 for concepts, H3 for mechanisms and H4 only when necessary; do not skip levels.
