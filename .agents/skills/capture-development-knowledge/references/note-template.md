@@ -116,6 +116,14 @@ conditional. Add them only when they improve accuracy or retrieval.
 - Mark unverified reasoning inline with #status/hypothesis and one sentence
   explaining the uncertainty.
 
+## Readability and study priority
+
+- Use the shortened Optimistic Lock / Pessimistic Lock section in `Backend/Database.md` as the example. Start with a plain explanation and a familiar problem. Use one concrete example to show how each approach works, then compare when to use them.
+- Write ordinary prose in natural Traditional Chinese. Explain essential English terms with their Chinese equivalents on first use. Combine repeated explanations, retain useful examples and code, and use a short, easy English summary where helpful. Put optional implementation details and exceptions in collapsed Obsidian callouts. Preserve source coverage and heading links.
+- Under each main knowledge section's (H2) summary, add `> **學習優先度** ⭐` with one to five stars. Nested sections inherit the rating. Skip references, source indexes, and navigation-only sections.
+- Rate for the user's current work and interview preparation. For the current Java/Spring Boot backend focus, use 5 for learn now, 4 for learn next, 3 for understand the basics, 2 for consult when needed, and 1 for optional extension. Reassess when the learning focus changes.
+- Resume readability edits with five-star sections, followed by four-star sections. Check whether a reader can explain the problem, how the solution works, and when to use it after reading the main text.
+
 ## Tag Example
 
 ```markdown

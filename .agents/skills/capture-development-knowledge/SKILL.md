@@ -35,6 +35,8 @@ description: "Write or consolidate reusable engineering notes in engineering-kno
 - Separate general rules from product-specific behavior. Keep implementation-specific caveats beside the relevant concept or link to a dedicated section.
 - For vault-wide review, change only fragmented comparison or mixed-concept sections. Preserve useful examples, source coverage, heading targets and workflows that are not true comparisons.
 
+- For readability edits and 1–5 star ratings, follow [Readability and study priority](references/note-template.md#readability-and-study-priority).
+
 ## Format and links
 
 - Use H1 for the file, H2 for concepts, H3 for mechanisms and H4 only when necessary; do not skip levels.
