@@ -118,11 +118,27 @@ conditional. Add them only when they improve accuracy or retrieval.
 
 ## Readability and study priority
 
-- Use the shortened Optimistic Lock / Pessimistic Lock section in `Backend/Database.md` as the example. Start with a plain explanation and a familiar problem. Use one concrete example to show how each approach works, then compare when to use them.
-- Write ordinary prose in natural Traditional Chinese. Explain essential English terms with their Chinese equivalents on first use. Combine repeated explanations, retain useful examples and code, and use a short, easy English summary where helpful. Put optional implementation details and exceptions in collapsed Obsidian callouts. Preserve source coverage and heading links.
 - Under each main knowledge section's (H2) summary, add `> **學習優先度** ⭐` with one to five stars. Nested sections inherit the rating. Skip references, source indexes, and navigation-only sections.
 - Rate for the user's current work and interview preparation. For the current Java/Spring Boot backend focus, use 5 for learn now, 4 for learn next, 3 for understand the basics, 2 for consult when needed, and 1 for optional extension. Reassess when the learning focus changes.
-- Resume readability edits with five-star sections, followed by four-star sections. Check whether a reader can explain the problem, how the solution works, and when to use it after reading the main text.
+
+### Rewrite sequence
+
+1. Before editing, read the whole section, its examples, and any source answers it covers. Identify the question the section answers, the reasoning the reader needs, and the details that can wait. Use the shortened Optimistic Lock / Pessimistic Lock section in `Backend/Database.md` as the reference for pacing and depth.
+2. Lead with a one- or two-sentence Chinese summary. Tell the reader what problem the concept solves or what decision it helps make. In the body, introduce a familiar situation such as an API call, order, or inventory change when it makes the problem easier to see. Use a direct definition for simple topics that need no example.
+3. Explain the mechanism in order. For a flow, name who acts, what changes, and what happens when an operation fails. When comparing approaches, keep each explanation together and reuse the same example where it fits. For example, show two orders competing for the last item, then show the losing request failing the version check with optimistic locking and waiting with pessimistic locking. Explain both before summarizing when to choose each.
+4. Close the main explanation with the practical decision or failure case that matters. Use a small table for comparisons that need more than one dimension. Keep rules that can change the reader's choice or affect correctness in the main text. Place optional implementation details, internal algorithms, and version-specific exceptions in a collapsed Obsidian callout or link to an existing explanation.
+
+### Language, length, and preservation
+
+- Use natural Traditional Chinese for ordinary prose. On first meaningful use, give each essential term in English and Chinese and explain in plain words what it does. Keep API names, code identifiers, and commands intact. Put a short English summary in simple words where it helps review. The Chinese explanation must stand on its own.
+- Remove repeated definitions and conclusions. Use one example for the main mechanism unless another example explains a different behavior. Keep the cause, observable result, and practical decision even when shortening. Use the locking sample as a guide to depth, with no fixed length or reduction target.
+- Preserve existing heading targets, star ratings, source IDs and answer coverage, and useful examples and code. If two passages overlap, merge their distinct points or link to the fuller explanation. Check the surrounding section and source before dropping an apparent repetition or changing a technical claim.
+
+### Order, verification, and handoff
+
+- Work through five-star sections first, then four-star sections. Within a batch, read prerequisites before dependent topics and group closely related sections. Use lower-star material when a high-priority explanation would otherwise lack a prerequisite. Continue with lower-priority sections according to the requested scope.
+- For each rewritten section, check whether a reader can explain what problem it solves, how it works, when to choose it, and what happens in the main failure case. In a comparison, check that both approaches are understandable before the table. Verify that useful source answers, heading links, and code examples still work in context. A clear existing section can pass review without a rewrite.
+- For an ongoing multi-batch rewrite, record the reviewed section links, sections rewritten, unresolved technical questions, and the next section or batch in the existing task status or handoff. The locking section is the approved writing sample. A star rating marks priority and does not record rewrite completion.
 
 ## Tag Example
 
