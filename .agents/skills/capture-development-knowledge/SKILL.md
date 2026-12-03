@@ -33,7 +33,7 @@ description: "Write or consolidate reusable engineering notes in engineering-kno
 - Keep each concept's definition, mechanism, implementation/example, uses and limits together; do not alternate concepts across disconnected bullets.
 - Explain concepts before comparing them. Use parallel meaningful dimensions and ordering, then consolidate differences, selection criteria and shared caveats. Tables summarize rather than replace explanations.
 - Separate general rules from product-specific behavior. Keep implementation-specific caveats beside the relevant concept or link to a dedicated section.
-- For vault-wide review, change only fragmented comparison or mixed-concept sections. Preserve useful examples, source coverage, heading targets and workflows that are not true comparisons.
+- For a full readability review, read every in-scope section, including its prose, tables, examples and diagrams. Rewrite unclear single topics as well as fragmented comparisons; preserve clear explanations, heading targets and source coverage.
 
 - For readability edits and 1–5 star ratings, follow [Readability and study priority](references/note-template.md#readability-and-study-priority).
 

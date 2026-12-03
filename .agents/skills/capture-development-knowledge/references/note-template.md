@@ -128,6 +128,8 @@ conditional. Add them only when they improve accuracy or retrieval.
 3. Explain the mechanism in order. For a flow, name who acts, what changes, and what happens when an operation fails. When comparing approaches, keep each explanation together and reuse the same example where it fits. For example, show two orders competing for the last item, then show the losing request failing the version check with optimistic locking and waiting with pessimistic locking. Explain both before summarizing when to choose each.
 4. Close the main explanation with the practical decision or failure case that matters. Use a small table for comparisons that need more than one dimension. Keep rules that can change the reader's choice or affect correctness in the main text. Place optional implementation details, internal algorithms, and version-specific exceptions in a collapsed Obsidian callout or link to an existing explanation.
 
+For branching flows, distinguish what happens from what each participant can observe. Introduce unfamiliar terms at the step where they matter. In the CORS example, a browser may send a request and the API may process it even when the page cannot read the response. Explain both the direct and preflight paths. Check diagram actors, arrows, branch conditions and outcomes against the prose: the browser sends the preflight on behalf of page JavaScript. Use the same concrete example throughout when it helps.
+
 ### Language, length, and preservation
 
 - Use natural Traditional Chinese for ordinary prose. On first meaningful use, give each essential term in English and Chinese and explain in plain words what it does. Keep API names, code identifiers, and commands intact. Put a short English summary in simple words where it helps review. The Chinese explanation must stand on its own.
@@ -138,6 +140,7 @@ conditional. Add them only when they improve accuracy or retrieval.
 
 - Work through five-star sections first, then four-star sections. Within a batch, read prerequisites before dependent topics and group closely related sections. Use lower-star material when a high-priority explanation would otherwise lack a prerequisite. Continue with lower-priority sections according to the requested scope.
 - For each rewritten section, check whether a reader can explain what problem it solves, how it works, when to choose it, and what happens in the main failure case. In a comparison, check that both approaches are understandable before the table. Verify that useful source answers, heading links, and code examples still work in context. A clear existing section can pass review without a rewrite.
+- A request to review all notes covers the entire body of every in-scope section, including nested sections, tables, examples and diagrams. Track sections read and sections changed separately. A terminology scan can locate candidates but does not count as a section read. Report any remaining unread sections explicitly.
 - For an ongoing multi-batch rewrite, record the reviewed section links, sections rewritten, unresolved technical questions, and the next section or batch in the existing task status or handoff. The locking section is the approved writing sample. A star rating marks priority and does not record rewrite completion.
 
 ## Tag Example
