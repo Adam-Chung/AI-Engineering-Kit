@@ -133,6 +133,7 @@ For branching flows, distinguish what happens from what each participant can obs
 ### Language, length, and preservation
 
 - Use natural Traditional Chinese for ordinary prose. On first meaningful use, give each essential term in English and Chinese and explain in plain words what it does. Keep API names, code identifiers, and commands intact. Put a short English summary in simple words where it helps review. The Chinese explanation must stand on its own.
+- Explain the concrete action or rule before naming it when the term is unfamiliar. Show what receives what, under which condition, and with what observable result. A bilingual label or a second unexplained term does not count as a definition. For example, show the backend assigning PAID to the first placeholder in a query, then call this Parameter Binding. Use the same example for nearby terms and check that each term can be understood from the local explanation.
 - Remove repeated definitions and conclusions. Use one example for the main mechanism unless another example explains a different behavior. Keep the cause, observable result, and practical decision even when shortening. Use the locking sample as a guide to depth, with no fixed length or reduction target.
 - Preserve existing heading targets, star ratings, source IDs and answer coverage, and useful examples and code. If two passages overlap, merge their distinct points or link to the fuller explanation. Check the surrounding section and source before dropping an apparent repetition or changing a technical claim.
 

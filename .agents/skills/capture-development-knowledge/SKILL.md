@@ -24,7 +24,7 @@ description: "Write or consolidate reusable engineering notes in engineering-kno
 - Answer the original question directly, then explain relevant definitions, mechanisms, purpose, conditions, trade-offs and limits. Do not force every dimension onto every point or expand into unrelated material.
 - Preserve distinct causes, conditions, solutions and useful examples. Remove incident chronology, repetition, low-value details and false claims. When merging equivalent questions, retain original questions/source IDs in a coverage index with explicit answers.
 - If a useful interview rule is simplified, preserve its direct answer and label the common version and precise correction. Do not replace it with terminology that only implies the answer.
-- Write notes primarily in Traditional Chinese. Introduce important terms as English plus a Chinese equivalent and immediately explain them; keep APIs, identifiers, commands, keys and code exact. Never leave essential solution names unexplained.
+- Write notes primarily in Traditional Chinese. Introduce important terms as English plus a Chinese equivalent and immediately explain them; keep APIs, identifiers, commands, keys and code exact. Explain essential terms where the reader first needs them. A translation alone is insufficient.
 - Add a minimal concrete example when field order, timing, state or request flow matters. Use tables, code, Mermaid or images only when they improve comprehension.
 - Treat Notion as input. Requested migration preserves useful derivations while removing conversation residue, duplication and unsupported claims.
 
