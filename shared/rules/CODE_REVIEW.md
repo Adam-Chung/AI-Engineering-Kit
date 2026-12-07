@@ -4,6 +4,13 @@ Review code to identify concrete defects, regressions, security risks, and maint
 
 Do not modify the code unless the user explicitly requests fixes.
 
+## Existing Code Walkthroughs
+
+Keep walkthroughs read-only. Trace the relevant entry points, callers, dependencies,
+and core behavior in the current source. Cite file locations for key claims, distinguish
+project behavior from framework defaults, and flag uncertainty. Skip boilerplate and
+include a diagram only when it makes the relationships easier to understand.
+
 ## Review Scope
 
 Evaluate the areas relevant to the change:

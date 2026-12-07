@@ -18,6 +18,8 @@
 
 ## Git and completion
 
+- For commit messages, inspect the relevant diff and recent commit style. Default to an imperative English `type(scope): summary` with optional scope and a subject around 72 characters. Add a body for meaningful rationale or impact. Mark verified breaking changes and include only verified claims and trailers.
+
 - Treat staged/committed files in every repository as potentially public. Before staging/committing, scan the actual diff for credentials, keys, tokens, connection strings, private keys, personal data, internal URLs and sensitive material; stop and report findings.
 - Never stage/commit .env, credential files, private keys or equivalent secrets. Use environment variables/secret management. For an actual public release, additionally follow PUBLIC_DATA_COMPLIANCE history/platform checks.
 - At product completion, update relevant README purpose, architecture, flow, configuration, features, operation, verification and limitations. Support claims with code/configuration; do not fill irrelevant template sections.
@@ -33,6 +35,7 @@ Use shared/workflow/DYNAMIC_WORKFLOW.md proportionately for multi-file, cross-se
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-07 | Centralized commit-message guidance | Remove a redundant skill entry |
 | 2026-11-12 | Consolidated shared rules, conditional context loading, concise role/skill entries; moved prior history to docs/INSTRUCTION_HISTORY.md | Reduce context duplication while preserving safety and verification boundaries |
 | 2026-11-12 | Require English agent/skill authoring, including adapters and supporting instructions | Honor user preference while preserving Traditional Chinese output and exact localized triggers |
 

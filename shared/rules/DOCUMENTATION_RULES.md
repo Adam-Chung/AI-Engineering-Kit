@@ -29,6 +29,8 @@ Do not add empty or irrelevant sections merely to satisfy a template.
 
 Use clear, concise language and consistent terminology.
 
+Preserve the exact spelling of APIs, identifiers, commands, keys, and quoted messages.
+
 Lead with what the reader needs to understand or accomplish.
 
 Keep examples minimal, correct, and consistent with the documented behavior.

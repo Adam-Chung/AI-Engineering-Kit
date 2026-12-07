@@ -1,4 +1,0 @@
-interface:
-  display_name: "Traditional Chinese Technical Writing"
-  short_description: "Write clear technical prose in Traditional Chinese"
-  default_prompt: "Use $traditional-chinese-technical-writing to write technical prose in Traditional Chinese."
